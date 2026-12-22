@@ -1,61 +1,26 @@
 <!DOCTYPE html>
-<!-- made by silverflag, literally. https://silverflag.net -->
 <html lang="en">
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirecting</title>
-    <style>
-        body {
-            background-color: black;
-            color: lightgrey;
-            font-family: monospace;
-            text-align: center;
-            padding-top: 20%;
-            margin: 0;
-            font-size: 20px;
-        }
-        .prompt {
-            color: #e38800;
-        }
-        .command {
-            color: lightgrey;
-        }
-        .dots {
-            font-weight: bold;
-            color: #e38800;
-        }
-        .dot {
-            animation: blink 1s step-start infinite;
-        }
-        .dot:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-        .dot:nth-child(3) {
-            animation-delay: 0.4s;
-        }
-        @keyframes blink {
-            50% {
-                opacity: 0;
-            }
-        }
-    </style>
-    <script>
-        setTimeout(function() {
-            window.location.href = "https://youtube.com/@efenowmc";
-        }, 2000);
-    </script>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>efenow | Opening YouTube</title>
+	<meta http-equiv="refresh" content="2; url=https://www.youtube.com/@efenow">
+	<link rel="icon" href="resimler/efenow-icon.png" type="image/png">
+	<link rel="stylesheet" href="css/style.css">
+	<style>
+		.redirect { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 1.5rem; padding: var(--gutter); text-align: center; }
+		.redirect svg { width: 5.5rem; fill: none; stroke: #a9a3cc; stroke-width: 11; stroke-linecap: round; }
+		.redirect path { stroke-dasharray: 1; }
+		.redirect a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+		@media (prefers-reduced-motion: no-preference) { .redirect path { animation: draw 1.8s var(--out) both; } }
+		@keyframes draw { from { stroke-dashoffset: 1; } }
+	</style>
 </head>
 <body>
-    <div>
-        <span class="prompt">efenow@youtube:~$</span>
-        <span class="command">Redirecting <span class="dots">
-            <span class="dot">.</span>
-            <span class="dot">.</span>
-            <span class="dot">.</span>
-        </span></span>
-    </div>
-
-
-</body></html>
+	<main class="redirect">
+		<svg aria-hidden="true" viewBox="-68 -134 116 252" width="88" height="191"><path pathLength="1" d="M-32,-25 V55 A22,22 0 0 0 12,55 V-90 A36,36 0 0 0 -60,-90 V60 A50,50 0 0 0 40,60 V-30"/></svg>
+		<h1>Opening YouTube</h1>
+		<p><a href="https://www.youtube.com/@efenow">Go to the channel now</a></p>
+	</main>
+</body>
+</html>

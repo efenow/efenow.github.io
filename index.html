@@ -1,218 +1,162 @@
-<!-- Made by @efenow on Github. -->
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-	<title>efenow</title>
-	<link rel="icon" href="resimler/favicon.png" type="image/x-icon" />
-	<link rel="stylesheet" type="text/css" href="css/style.css">
-	<script src="https://kit.fontawesome.com/e0c0a06cdf.js" crossorigin="anonymous"></script>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<script defer src="js/scroll.js"></script>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>efenow | Frontend web developer</title>
+	<meta name="description" content="efenow is a frontend web developer who makes open source tools and runs a Git server and hosting.">
+	<meta name="theme-color" content="#0a090e">
+	<link rel="icon" href="resimler/efenow-icon.png" type="image/png">
+	<link rel="apple-touch-icon" href="resimler/efenow-icon.png">
+	<meta property="og:title" content="efenow">
+	<meta property="og:image" content="https://efenow.xyz/resimler/efenow-logo.jpg">
+	<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="css/style.css">
+	<script type="module" src="js/main.js"></script>
 </head>
+<body>
+	<a class="skip" href="#main">Skip to content</a>
+	<canvas id="wire" aria-hidden="true"></canvas>
 
-<body> 
+	<header>
+		<a class="wordmark" href="#main" aria-label="efenow"><img src="resimler/efenow-icon.png" alt="" width="40" height="40"><span>efenow</span></a>
+		<nav aria-label="Main">
+			<a href="#projects">Projects</a>
+			<a href="#profiles">Profiles</a>
+			<a href="#contact">Contact</a>
+		</nav>
+		<button id="pause" type="button" aria-pressed="false" aria-label="Pause motion" hidden>
+			<svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><path class="bars" d="M7 4v12M13 4v12"/><path class="play" d="M7 4l9 6-9 6z"/></svg>
+		</button>
+	</header>
 
-	<div class="container">
-		<div class="alert alert-error">
-			<div class="alert-icon">
-				<span class="material-symbols-outlined">
-					<i class="fa-solid fa-circle-exclamation" style="color: #ebebeb;"></i>
-				</span>
+	<main id="main">
+		<section class="scene hero" data-shape="clip">
+			<div class="frame">
+				<div class="stage"></div>
+				<div class="copy">
+					<h1>It looks like you found efenow.</h1>
+					<p>I'm a frontend web developer. I make open source tools and run my own Git server and hosting.</p>
+					<p class="links"><a class="button" href="#projects">See my projects</a> <a href="https://github.com/efenow">GitHub profile</a></p>
+				</div>
 			</div>
-			<div class="alert-text">
-				The status pages for efenow.xyz, Silverflag and anarchymc.net is currently down for maintenance. We thank you for your patience. 
+		</section>
+
+		<section class="scene name" data-shape="name">
+			<div class="frame">
+				<div class="stage"></div>
+				<div class="copy">
+					<h2>I like tinkering with all sorts of technology</h2>
+					<div class="about">
+						<p>I'm a Turkish developer. I'm into open source, homelabs and smart homes, especially Home Assistant.</p>
+						<dl>
+							<div><dt>HTML and CSS</dt><dd><a href="https://github.com/efenow/efenow.github.io">this site</a></dd></div>
+							<div><dt>JavaScript</dt><dd><a href="#tourbine">tourbine</a></dd></div>
+							<div><dt>Python</dt><dd><a href="#ntfy">ntfy.sh-sender</a></dd></div>
+						</dl>
+					</div>
+				</div>
 			</div>
-		</div>
-	</div>
+		</section>
 
-	<script>
-		const alertBox = document.querySelector(".alert");
-	</script>
+		<div id="projects" role="region" aria-label="Projects">
+			<section class="scene tourbine" id="tourbine" data-shape="tourbine">
+				<div class="frame">
+					<div class="stage"></div>
+					<div class="copy">
+						<h2 class="logo"><img src="resimler/tourbine-logo.webp" alt="tourbine" width="1000" height="218"></h2>
+						<p>Free, open source software for 360° virtual tours. Link your photos into rooms people can walk through, all on your own server.</p>
+						<p class="links"><a href="https://tourbine.efenow.xyz">Visit tourbine</a> <a href="https://github.com/efenow/tourbine">Source on GitHub</a></p>
+					</div>
+				</div>
+			</section>
 
-	<div id="baslik" >
+			<section class="scene efegit" data-shape="efeGit">
+				<div class="frame">
+					<div class="stage"></div>
+					<div class="copy">
+						<h2 class="logo"><img src="resimler/efegit-logo.webp" alt="efeGit" width="1200" height="312"></h2>
+						<p>My own Git server, running a heavily modified Forgejo.</p>
+						<p class="closed">Invite only</p>
+					</div>
+				</div>
+			</section>
 
-		<img src="resimler/clippy.png" draggable="false">
+			<section class="scene hosting" data-shape="hosting">
+				<div class="frame">
+					<div class="stage"></div>
+					<div class="copy">
+						<h2 class="logo"><img src="resimler/efenow-hosting-logo.webp" alt="efenow Hosting" width="417" height="111"></h2>
+						<p>Game and app hosting with its own control panel.</p>
+						<p class="closed">Invite only</p>
+					</div>
+				</div>
+			</section>
 
-	</div>
+			<section class="scene ntfy" id="ntfy" data-shape="ntfy">
+				<div class="frame">
+					<div class="stage"></div>
+					<div class="copy">
+						<h2>ntfy.sh-sender</h2>
+						<p>A Python app that automates ntfy.sh notifications from the web or the terminal.</p>
+						<p class="links"><a href="https://github.com/efenow/ntfy.sh-sender">Source on GitHub</a></p>
+					</div>
+				</div>
+			</section>
 
-	<div id="benkimim" > 
-
-		<h1 data-value="efenow">efenow</h1>
-
-		<p> <i class="fa-solid fa-code"></i> Frontend Web Developer | Codes <i class="fa-brands fa-html5"></i> <i class="fa-brands fa-css3-alt"></i> <i class="fa-brands fa-python"></i> <i class="fa-solid fa-hashtag"></i> </p>
-	</div>
-	<div id="slider">
-		
-		<!-- Slideshow container -->
-		<div class="slideshow-container">
-
-			<!-- Full-width images with number and caption text -->
-			<div class="mySlides fade">
-	  		<div class="numbertext">1 / 3</div>
-	 		<img src="resimler/efenow_banner.png" draggable="false" style="width:100%">
-	  		<div class="text"></div>
-			</div>
-  
-			<div class="mySlides fade">
-	  		<div class="numbertext">2 / 3</div>
-	  		<img src="resimler/efenow_banner-2.png" draggable="false" style="width:100%">
-	  		<div class="text"></div>
-			</div>
-  
-			<div class="mySlides fade">
-	 		<div class="numbertext">3 / 3</div>
-	  		<img src="resimler/efenow banner-3.png" draggable="false" style="width:100%">
-	  		<div class="text"></div>
-			</div>
-  
-			<!-- Next and previous buttons -->
-			<a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-			<a class="next" onclick="plusSlides(1)">&#10095;</a>
-  			</div>
-  			<br>
-  
-  			<!-- The dots/circles -->
-  			<div style="text-align:center">
-			<span class="dot" onclick="currentSlide(1)"></span>
-			<span class="dot" onclick="currentSlide(2)"></span>
-			<span class="dot" onclick="currentSlide(3)"></span>
-  			</div>
-		</div>
-	
-	<section class="hidden">
-	<div id="egitimler" >
-		
-		<div class="duzenleme" >
-		
-
-			
-			<div id="yazi"> 
-
-					<h2> <i class="fa-solid fa-diagram-project"></i>  My Projects </h2>
-
-					<ul>
-						<li>Developer at <a href=https://silverflag.net >Silverflag</a></li>
-						<li><a href=https://github.com/efenow/ntfy.sh-sender>ntfy.sh-sender</a> - A Feature-Rich Python-based Web/Terminal NTFY.sh Message Sender</li>
-						<li><a href=https://github.com/Skriptlabs-MC/skpm>SKPM</a> - The only package manager plugin for Skript (Spigot/Paper)</li>
-						<li>Founder of <a href=https://github.com/Skriptlabs-MC>Skriptlabs</a></li>
-					</ul>
-
-			</div>
-
-		<div class="temizle" ></div>
-
-	</div>
-	</div>
-	</section>
-
-	<section class="hidden">
-	<div id="logo">
-
-		<div class="duzenleme">
-
-			<h2> <i class="fa-solid fa-user"></i>  My profiles </h2>
-
-			<div class="logokutusu">
-				<a href="https://github.com/efenow" target="_blank"><i class="fa-brands fa-github fa-6x" style="color: #d3d3d3;"></i></i></a>
-			</div>
-			<div class="logokutusu">
-				<a href="https://replit.com/@efenow" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="4.99em" height="6em" viewBox="0 0 256 308"><path fill="#d3d3d3" d="M0 19.2C0 8.596 8.596 0 19.2 0h89.6C119.404 0 128 8.596 128 19.2v83.2H19.2C8.596 102.4 0 93.804 0 83.2zm128 83.2h108.8c10.604 0 19.2 8.596 19.2 19.2v64c0 10.604-8.596 19.2-19.2 19.2H128zM0 224c0-10.604 8.596-19.2 19.2-19.2H128V288c0 10.604-8.596 19.2-19.2 19.2H19.2C8.596 307.2 0 298.604 0 288z"/></svg></a>
-			</div>
-			<div class="logokutusu">
-				<a href="https://vercel.com/efenow" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="6em" height="6em" viewBox="0 0 256 256"><g fill="none"><rect width="256" height="256" fill="#d3d3d3" rx="60"/><path fill="#000" d="m128 34l95 164.853H33z"/></g></svg></a>
-			</div>
-
-			<div class="temizle"></div>
-
+			<section class="scene silverflag" data-shape="silverflag">
+				<div class="frame">
+					<div class="stage"></div>
+					<div class="copy">
+						<h2 class="logo"><img src="resimler/silverflag-logo.webp" alt="SilverFlag" width="1000" height="276"></h2>
+						<p>An open source group that builds tools, mirrors and community projects. I'm one of the developers.</p>
+						<p class="links"><a href="https://silverflag.net">Visit SilverFlag</a></p>
+					</div>
+				</div>
+			</section>
 		</div>
 
-	</div>
-	</section>
+		<section class="scene profiles" id="profiles" data-shape="links">
+			<div class="frame">
+				<div class="stage">
+					<a href="https://github.com/efenow">GitHub</a>
+					<a href="https://www.youtube.com/@efenow">YouTube</a>
+				</div>
+				<div class="copy">
+					<h2>Profiles</h2>
+				</div>
+			</div>
+		</section>
 
-	<section class="hidden">
-	<div id="iletisim"> 
+		<section class="scene letter" data-shape="envelope">
+			<div class="frame">
+				<div class="stage"></div>
+				<div class="copy">
+					<h2>Send me an email</h2>
+				</div>
+			</div>
+		</section>
 
-		<h2> <i class="fa-solid fa-address-book"></i> Contact me</h2> 
-		<p class="mail" >  <i class="fa-solid fa-envelope"></i> <a href="mailto:me@efenow.xyz">me@efenow.xyz</a></p>
-		<p> <i class="fa-solid fa-envelope"></i> <a href="mailto:business@efenow.xyz">Business -> business@efenow.xyz</a></p>
-		
-		<hr>	
+		<section class="scene last" id="contact" data-shape="clip">
+			<div class="frame">
+				<div class="note">
+					<div class="stage"></div>
+					<h2>Contact</h2>
+					<img class="photo" src="resimler/efenow-logo.jpg" alt="efenow logo" width="800" height="800" loading="lazy">
+					<dl>
+						<dt>Anything</dt>
+						<dd><a href="mailto:me@efenow.xyz">me@efenow.xyz</a></dd>
+						<dt>Business</dt>
+						<dd><a href="mailto:business@efenow.xyz">business@efenow.xyz</a></dd>
+					</dl>
+				</div>
+			</div>
+		</section>
+	</main>
 
-		<p> <i class="fa-regular fa-copyright"></i> Copyright 2025 efenow / Developed by F3 under teamnow - All rights reserved. GPL-3.0 <a href="https://status.efenow.xyz" target="_blank">Status Page</a></p>
-		<div id="footer-github">
-			<p><a href="https://github.com/efenow/efenow.github.io" target="_blank"><i class="fa-brands fa-github" style="color: #747474;"></i></a></p>
-		</div>
-	</div>
-	</section>
-
-<script>
-	let slideIndex = 1;
-showSlides(slideIndex);
-
-// Next/previous controls
-function plusSlides(n) {
-  showSlides(slideIndex += n);
-}
-
-// Thumbnail image controls
-function currentSlide(n) {
-  showSlides(slideIndex = n);
-}
-
-function showSlides(n) {
-  let i;
-  let slides = document.getElementsByClassName("mySlides");
-  let dots = document.getElementsByClassName("dot");
-  if (n > slides.length) {slideIndex = 1}
-  if (n < 1) {slideIndex = slides.length}
-  for (i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";
-  }
-  for (i = 0; i < dots.length; i++) {
-    dots[i].className = dots[i].className.replace(" active", "");
-  }
-  slides[slideIndex-1].style.display = "block";
-  dots[slideIndex-1].className += " active";
-
-  // end slide
-
-  // efenow text script start - credits: hyperplexed
-
-const letters = "abcdefghijklmnopqrstuvwxyz"
-
-let interval = null
-
-document.querySelector("h1").onmouseover = event => {  
-  let iteration = 0;
-  
-  clearInterval(interval);
-  
-  interval = setInterval(() => {
-    event.target.innerText = event.target.innerText
-      .split("")
-      .map((letter, index) => {
-        if(index < iteration) {
-          return event.target.dataset.value[index];
-        }
-      
-        return letters[Math.floor(Math.random() * 26)]
-      })
-      .join("");
-    
-    if(iteration >= event.target.dataset.value.length){ 
-      clearInterval(interval);
-    }
-    
-    iteration += 1 / 3;
-  }, 30);
-}
-
-
-
-}
-</script>
+	<footer>
+		<p>Copyright 2026 efenow. Developed by F3 under teamnow.</p>
+		<p><a href="https://github.com/efenow/efenow.github.io">Source code, GPL-3.0</a></p>
+	</footer>
 </body>
-
 </html>
