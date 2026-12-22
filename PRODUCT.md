@@ -21,7 +21,7 @@ The mascot is a paperclip, and the whole site is one piece of wire that bends in
 - `yt.html` redirects to the YouTube channel and must keep working.
 
 ## Brand Commitments
-- Name is always lowercase: efenow. Projects are written tourbine, efeGit, efenow Hosting, ntfy.sh-sender, Silverflag.
+- Name is always lowercase: efenow. Projects are written tourbine, efeGit, efenow Hosting, ntfy.sh-sender, SilverFlag (as in its logo).
 - The 3D mascot stays close to Clippy: big eyes, eyebrows, same pose. The owner chose this knowing that Microsoft owns the character.
 
 ## Evidence on Hand
@@ -30,9 +30,9 @@ The mascot is a paperclip, and the whole site is one piece of wire that bends in
 - efeGit: the owner's own Git server, running a heavily modified Forgejo.
 - efenow Hosting: game and app hosting.
 - ntfy.sh-sender: Python app that automates ntfy.sh notifications from the web or terminal.
-- Silverflag: open source group. The owner is a developer there.
+- SilverFlag: open source group. The owner is a developer there.
 - No testimonials, user counts or client names exist. Do not invent any.
-- Logos from the owner, in `resimler/`: `efenow-logo.jpg`, `efenow-icon.png`, `efegit-logo.webp`, `tourbine-logo.webp`, `efenow-hosting-logo.webp` (source is only 417 px wide).
+- Logos from the owner, in `resimler/`: `efenow-logo.jpg`, `efenow-icon.png`, `efegit-logo.webp`, `tourbine-logo.webp`, `silverflag-logo.webp`, `efenow-hosting-logo.webp` (source is only 417 px wide).
 
 ## Accessibility & Inclusion
 WCAG AA contrast, full keyboard use, a reduced motion path and a pause control.
