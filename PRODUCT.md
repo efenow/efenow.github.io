@@ -1,0 +1,37 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+Developers and people from the community who want to see what efenow makes. They come to look at projects and continue to GitHub.
+
+## Product Purpose
+Personal portfolio at efenow.xyz. It works when a visitor remembers it and opens a project or the GitHub profile.
+
+## Positioning
+The mascot is a paperclip, and the whole site is one piece of wire that bends into every project.
+
+## Capabilities and Constraints
+- Static files on GitHub Pages. No build step.
+- efeGit and efenow Hosting sit behind a login. Show them as invite only, without links.
+- `yt.html` redirects to the YouTube channel and must keep working.
+
+## Brand Commitments
+- Name is always lowercase: efenow. Projects are written tourbine, efeGit, efenow Hosting, ntfy.sh-sender, Silverflag.
+- The 3D mascot stays close to Clippy: big eyes, eyebrows, same pose. The owner chose this knowing that Microsoft owns the character.
+
+## Evidence on Hand
+- tourbine: free, open source, self-hosted 360° virtual tour software (tourbine.efenow.xyz).
+- efeGit: the owner's own Forgejo Git server.
+- efenow Hosting: game and app hosting.
+- ntfy.sh-sender: Python web and terminal sender for ntfy.sh.
+- Silverflag: open source group. The owner is a developer there.
+- No testimonials, user counts or client names exist. Do not invent any.
+- Logos for efeGit and efenow Hosting: promised by the owner, not delivered yet.
+
+## Accessibility & Inclusion
+WCAG AA contrast, full keyboard use, a reduced motion path and a pause control.
