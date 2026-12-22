@@ -19,3 +19,14 @@ else {
     wire.pause(on);
   });
 }
+
+// Easter egg: five quick pokes at the paperclip on the note open the old site.
+const poke = document.getElementById('poke');
+let pokes = 0, calmDown;
+poke.hidden = false;
+poke.addEventListener('click', () => {
+  wire?.twang();
+  clearTimeout(calmDown);
+  calmDown = setTimeout(() => { pokes = 0; }, 1500);
+  if (++pokes === 5) setTimeout(() => { location.href = 'legacy/'; }, 400);
+});

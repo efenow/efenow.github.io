@@ -47,6 +47,7 @@ One continuous wire is the only actor on the page. It arrives straight, bends in
 
 ## Motion
 - Scroll bends the wire. Pointer moves the gaze. Clicking, or hovering a link, plucks the wire.
+- Five quick pokes at the paperclip on the contact note open `legacy/`, the old site.
 - The pause button and `prefers-reduced-motion` both stop all idle movement. Shapes then switch without bending.
 
 ## Layout
