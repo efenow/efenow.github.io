@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+:root
+{
+	--text-black: #0f172a;
+	--background-black: #141414;
+	--text-white: #D3D3D3;
+	--background-grey: #141414;
+	--card-color: #171717;
+	--card-color-hover: #474747;
+	--text-grey: #747474;
+}
+
+body{
+	font-family: "Inter",Helvecita,Arial;
+	margin: 0;
+	font-weight: 600;
+	background-color: var(--background-black);
+}
+
+
+
+::selection
+{
+	background-color: var(--text-white);
+	color: var(--text-black);
+}
+
+#baslik{
+	text-align: center;
+	padding: 20px 0px;
+
+}
+
+#baslik img{
+	height: 150px;
+}
+
+#benkimim{
+	font-size: 30px;
+	color: var(--text-white);
+	text-align: center;
+	line-height: 200%;
+	padding: 20px 0px;
+
+}
+
+#slider
+{
+	text-decoration: none;
+}
+
+h1{
+	font-weight: 800;
+	background:
+		linear-gradient(90deg, #2E5894, #CC5500);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	display: inline-block;
+}
+
+.duzenleme{
+	width: 1020px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+#resim{
+	float: left;
+	width: 510px;
+	padding: 30px 0px;
+}
+
+#resim img{
+	width: 400px;
+}
+
+#yazi{
+	float: left;
+	width: 510px;
+	padding: 25px 0px;
+	color: var(--text-white);
+}
+
+.temizle{
+	clear: left;
+}
+
+#logo
+{
+	background-color: var(--background-black);
+	padding: 40px 0px;
+	color: var(--text-white);
+}
+
+.logokutusu
+{
+	float: left;
+	height: 190px;
+	width: 190px;
+	margin:20px 10px;
+	padding: 40px 30px 30px 30px;
+	border-radius: 10px;
+	text-align: center; 
+	background-color: var(--card-color);
+	color: var(--text-white);
+
+}
+
+.logokutusu:hover::before {
+	opacity: 1;
+}
+
+.logokutusu:hover{
+	opacity: 0.5;
+	background-color: var(--card-color-hover);
+	-webkit-transition: background 1s;
+	transition: 1s;
+	-webkit-transition: opacity 0.5s;
+	transition: opacity 0.5s;
+}
+
+
+#iletisim
+{
+	background-color: var(--background-grey);
+	text-align: center;
+	color: var(--text-white);
+	padding: 20px 0px 20px 0px;
+	line-height: 150%;
+}
+
+#iletisim:hover{
+	color: var(--text-white);
+	transition: color 0.5s;
+	-webkit-transition: color 0.5s;
+}
+
+#iletisim p
+{
+	margin: 0;
+}
+
+.mail
+{
+	font-size: 25px;
+	font-weight: bold;
+	margin-bottom: 10px !important;
+}
+
+#iletisim hr
+{
+	background-color: #515151;
+	width: 700px;
+	height: 1px;
+	border: 0px;
+	margin: 20px auto;
+}
+
+a
+{
+	text-decoration: underline;
+	color: var(--text-white);
+}
+
+a:hover
+{
+	color: var(--text-grey);
+	transition: color 0.5s;
+	-webkit-transition: color 0.5s;
+}
+
+p{
+	font-size: 20px;
+}
+
+#footer-github
+{
+	margin-top: 15px;
+}
+
+.hidden{
+	opacity: 0;
+	filter: blur(5px);
+	transform: translateX(-100%);
+	transition: all 2s;
+}
+
+.show{
+	opacity: 1;
+	filter: blur(0);
+	transform: translateX(0);
+}
+/* Slider */
+
+
+* {box-sizing:border-box}
+
+/* Slideshow container */
+.slideshow-container {
+  max-width: 1000px;
+  position: relative;
+  margin: auto;
+}
+
+/* Hide the images by default */
+.mySlides {
+  display: none;
+}
+
+/* Next & previous buttons */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  margin-top: -22px;
+  padding: 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+}
+
+/* Position the "next button" to the right */
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* On hover, add a black background color with a little bit see-through */
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* Caption text */
+.text {
+  color: #f2f2f2;
+  font-size: 15px;
+  padding: 8px 12px;
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Number text (1/3 etc) */
+.numbertext {
+  color: #f2f2f2;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+}
+
+/* The dots/bullets/indicators */
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.active, .dot:hover {
+  background-color: #717171;
+}
+
+/* Fading animation */
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {opacity: .4}
+  to {opacity: 1}
+}
+
+.material-symbols-outlined {
+	font-variation-settings:
+	'FILL' 0,
+	'wght' 400,
+	'GRAD' 0,
+	'opsz' 48
+}
+
+.container {
+	margin: 15px auto;
+	max-width: 1000px;
+}
+
+.alert {
+	--foreground-color: #222222;
+	--background-color: #eeeeee;
+
+	display: flex;
+	align-items: center;
+	padding: 1em;
+	box-sizing: border-box;
+	border-radius: 5px;
+	width: 100%;
+	background-color: var(--background-color);
+}
+
+.alert-icon {
+	display: flex;
+	align-items: center;
+}
+
+.alert-text {
+	margin-left: 1em;
+	font-size: 1.15em;
+	font-weight: 500;
+}
+
+.alert-icon .material-symbols-outlined,
+.alert-text {
+	color: #ebebeb;
+}
+
+.alert-warning {
+	--foreground-color: #000000;
+	--background-color: #ecd103;
+}
+
+.alert-success {
+	--foreground-color: #ffffff;
+	--background-color: #46b63e;
+}
+
+.alert-error {
+	--foreground-color: #ffffff;
+	--background-color: #cb0000;
+}
+
+/* Added for the archive note. Its old text on this green was only 2.2:1, so its text is dark. */
+.alert-success .alert-text, .alert-success .alert-text a { color: #0b1f08; }

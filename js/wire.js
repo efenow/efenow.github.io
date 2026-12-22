@@ -516,7 +516,7 @@ export function start(canvas, scenes) {
   relayout();
   document.fonts.ready.then(relayout);
 
-  return { pause(on) { paused = on; last = now(); wake(); } };
+  return { twang, pause(on) { paused = on; last = now(); wake(); } };
 }
 
 // No WebGL: show every shape as a flat drawing in its own place.
@@ -526,5 +526,5 @@ function drawFlat(set) {
     const d = 'M' + shape.pts.map((p) => `${p[0].toFixed(1)},${(-p[1]).toFixed(1)}`).join('L');
     stage.insertAdjacentHTML('beforeend', `<svg aria-hidden="true" viewBox="${-shape.w / 2} ${-shape.h / 2} ${shape.w} ${shape.h}"><path d="${d}" stroke-width="${shape.r * 2}"/></svg>`);
   }
-  return { pause() {} };
+  return { twang() {}, pause() {} };
 }
