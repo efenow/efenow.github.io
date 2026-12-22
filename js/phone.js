@@ -144,7 +144,7 @@ export function createPhones(gl, boxes, wake) {
       for (const [{ s, tex }, b] of seen) {
         const w = b.width, middle = b.height / 2 / w; // it swings around the middle of its visible part
         gl.uniformMatrix4fv(u.uModel, false, model(s.rx, s.ry, s.rz, w, b.left + w / 2 - W / 2 + s.x * w, H / 2 - b.top - b.height / 2 + s.y * w, 0));
-        gl.uniform2f(u.uFade, (H - b.bottom) * dpr, (H - b.bottom + b.height * 0.36) * dpr);
+        gl.uniform2f(u.uFade, (H - b.bottom) * dpr, (H - b.bottom + b.height * 0.24) * dpr);
         gl.bindTexture(gl.TEXTURE_2D, tex);
         const drop = middle - TALL / 2;
         const part = (x, y, hx, hy, hz, round, bevel, glass) => {
