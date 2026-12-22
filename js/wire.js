@@ -1,11 +1,12 @@
 import { toWire, alignTurns, bend } from './bend.js';
 import { shapes } from './shapes.js';
+import { LIGHT, clamp, model, program } from './kit.js';
+import { createPhones } from './phone.js';
 
 const N = 420;            // segments along the wire
 const CAP = 5;            // rings that round off each end
 const FOV = 0.42;         // vertical field of view, radians
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a, b, t) => a + (b - a) * t;
 const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
 
@@ -44,30 +45,6 @@ function sample(shape) {
 }
 
 /* ---------- shaders ---------- */
-
-const LIGHT = `
-uniform float uSweep; uniform vec3 uTint;
-float box(vec2 p, vec2 c, vec2 r, float soft) {
-  vec2 d = abs(p - c) - r;
-  return smoothstep(soft, -soft, max(d.x, d.y));
-}
-// The photo studio around the wire: one overhead softbox, three strip lights, a dark floor.
-vec3 studio(vec3 d) {
-  float a = atan(d.x, d.z) + uSweep;
-  a = mod(a + 3.14159, 6.28318) - 3.14159;
-  float y = d.y;
-  // Lights soften where the surface curves away quickly, so thin wire does not shimmer.
-  float w = clamp(length(fwidth(d)) * .9, 0., .6);
-  vec3 c = mix(vec3(.036, .031, .058), vec3(.27, .25, .38), smoothstep(-.7, .8, y));
-  c += vec3(1.00, .98, 1.0) * 2.6 * smoothstep(.70 - w, .86 + w, y);
-  c += vec3(.86, .84, 1.0) * 3.0 * box(vec2(a, y), vec2(-1.15, .12), vec2(.17, .62), .05 + w);
-  c += vec3(1.0, .95, .90) * 1.7 * box(vec2(a, y), vec2(.95, .22), vec2(.34, .30), .07 + w);
-  c += vec3(.60, .56, .98) * 1.5 * box(vec2(a, y), vec2(2.75, 0.), vec2(.24, .75), .10 + w);
-  c += uTint * smoothstep(-.05, -.75, y);
-  return c;
-}
-vec3 film(vec3 x) { x = x * (2.51 * x + .03) / (x * (2.43 * x + .59) + .14); return pow(clamp(x, 0., 1.), vec3(1. / 2.2)); }
-`;
 
 const TUBE_VS = `#version 300 es
 precision highp float; precision highp sampler2D;
@@ -193,34 +170,9 @@ const perspective = (f, aspect, n, r) => {
   const k = 1 / Math.tan(f / 2);
   return [k / aspect, 0, 0, 0, 0, k, 0, 0, 0, 0, (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0];
 };
-// Rotate x, then y, then z, then scale and move.
-const model = (rx, ry, rz, s, x, y, z) => {
-  const [a, b, c, d, e, f] = [Math.cos(rx), Math.sin(rx), Math.cos(ry), Math.sin(ry), Math.cos(rz), Math.sin(rz)];
-  return [e * c * s, f * c * s, -d * s, 0,
-    (e * d * b - f * a) * s, (f * d * b + e * a) * s, c * b * s, 0,
-    (e * d * a + f * b) * s, (f * d * a - e * b) * s, c * a * s, 0, x, y, z, 1];
-};
 const apply = (m, x, y, z) => [0, 1, 2].map((i) => m[i] * x + m[4 + i] * y + m[8 + i] * z + m[12 + i]);
 
 /* ---------- renderer ---------- */
-
-function program(gl, vs, fs) {
-  const p = gl.createProgram();
-  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src); gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
-    gl.attachShader(p, s);
-  }
-  gl.linkProgram(p);
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-  const u = {};
-  for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) {
-    const { name } = gl.getActiveUniform(p, i);
-    u[name] = gl.getUniformLocation(p, name);
-  }
-  return { p, u };
-}
 
 // Points, tangents and a twist-free normal for every ring, packed as three texture rows.
 function frames(pts, n, out) {
@@ -257,7 +209,7 @@ export function start(canvas, scenes) {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: true, stencil: true, powerPreference: 'high-performance' });
   if (!gl) return drawFlat(set);
 
-  let tube, eye, wall, note, wireTex, browTex;
+  let tube, eye, wall, note, wireTex, browTex, phones, view;
   function setup() {
     tube = program(gl, TUBE_VS, TUBE_FS); eye = program(gl, EYE_VS, EYE_FS);
     wall = program(gl, FULL_VS, WALL_FS); note = program(gl, NOTE_VS, NOTE_FS);
@@ -268,8 +220,8 @@ export function start(canvas, scenes) {
       for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
       return t;
     });
+    phones = createPhones(gl, document.querySelectorAll('.phone'), () => wake());
   }
-  setup();
 
   // While the wire swings between shapes, shrink and nudge it so that no part leaves the screen.
   function keepOnScreen(scale, X, Y) {
@@ -309,7 +261,7 @@ export function start(canvas, scenes) {
   const born = now();
   let last = born, pos = null, intro = calm.matches ? 1 : 0, clock = 0;
   const look = { x: 0, y: 0, tx: 0.2, ty: 0 };
-  let pluck = 0, pluckV = 0, turn = 0, blink = 0, nextBlink = 3, gleam = 2, paused = false, raf = 0, slow = 0;
+  let pluck = 0, pluckV = 0, turn = 0, blink = 0, nextBlink = 3, gleam = 2, paused = false, raf = 0, slow = 0, lastY = scrollY;
 
   // 2.35 means: scene 2, a third of the way to scene 3.
   function target() {
@@ -357,6 +309,9 @@ export function start(canvas, scenes) {
     const A = set[i].shape, B = set[Math.min(i + 1, set.length - 1)].shape, e = ease(f);
     if (intro < 1) bend(raw, A.wire, intro, pts); else bend(A.wire, B.wire, f, pts);
     draw(i, f, e, A, B);
+    phones.move(real, { x: look.x, y: look.y, scroll: (scrollY - lastY) / Math.max(real, 0.001) }, !direct);
+    lastY = scrollY;
+    phones.draw(view);
     if (!direct || Math.abs(look.tx - look.x) > 0.01) wake();
   }
 
@@ -428,6 +383,7 @@ export function start(canvas, scenes) {
     gl.uniform3f(u.uEye, 0, 0, dist); gl.uniform1i(u.uN, N); gl.uniform1f(u.uR, r);
     gl.uniform3fv(u.uTint, tint); gl.uniform4f(u.uInk, 0, 0, 0, 0); gl.uniform1f(u.uTaper, 0);
     const sweep = pos * 1.35 + look.x * 0.35 + (1 - enter) * 4 + still * Math.sin(clock * 0.4) * 0.15;
+    view = { P, dist, sweep, W, H, dpr };
     gl.uniform1f(u.uSweep, sweep); gl.uniform1f(u.uGleam, gleam);
     if (showNote && nearEnd > 0.5) {
       gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 1, 255);
@@ -513,6 +469,7 @@ export function start(canvas, scenes) {
   });
   canvas.addEventListener('webglcontextlost', (ev) => ev.preventDefault());
   canvas.addEventListener('webglcontextrestored', () => { setup(); relayout(); });
+  setup();
   relayout();
   document.fonts.ready.then(relayout);
 

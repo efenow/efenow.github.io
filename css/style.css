@@ -122,6 +122,21 @@ h2 { font-size: clamp(2.35rem, 5.4vw, 5.25rem); font-stretch: 112%; }
 /* Eyes sit on top of the flag, so it needs headroom. */
 .silverflag .stage { margin-top: 2rem; }
 
+/* A phone hanging in this box. The canvas draws it from the image, which stays here for
+   screen readers and as the fallback. Its lower part fades out and blurs behind the text. */
+.phone { position: relative; contain: size; overflow: hidden; touch-action: pan-y; }
+.phone img { display: block; width: 100%; height: auto; border: 5px solid #24232a; border-radius: 12% / 5.6%; user-select: none; }
+.gl .phone { overflow: visible; cursor: grab; }
+.gl .phone:active { cursor: grabbing; }
+.gl .phone img { opacity: 0; height: 100%; object-fit: cover; }
+.gl .phone::before, .gl .phone::after {
+	content: ""; position: absolute; inset: 50% -18% -4%; pointer-events: none;
+	backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+	-webkit-mask-image: linear-gradient(transparent, #000 40%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 40%, #000 88%, transparent);
+}
+.gl .phone::after { inset: 68% -18% -4%; backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); }
+.tourbine .copy, .efegit .copy { position: relative; z-index: 1; }
+
 /* A whole sentence, so it is set smaller than the project names. */
 .name h2 { font-size: clamp(1.9rem, 3.9vw, 3.75rem); }
 
@@ -191,6 +206,14 @@ footer a:hover { color: var(--text); }
 .flat .frame > .stage { height: 44vh; }
 .flat .stage path { fill: none; stroke: #a9a3cc; stroke-linecap: round; stroke-linejoin: round; }
 
+/* Phones: wire and phone share the space above the text. */
+@media (max-width: 759px) and (min-height: 501px) {
+	.tourbine .frame, .efegit .frame { grid-template-columns: 1fr 1fr; }
+	.tourbine .copy, .efegit .copy { grid-column: 1 / 3; }
+	.phone { width: 88%; justify-self: center; margin-top: 1rem; }
+	.tourbine .phone { order: -1; }
+}
+
 /* Wide screens: every scene gets its own composition. */
 
 @media (min-width: 760px), (min-width: 560px) and (max-height: 500px) {
@@ -207,11 +230,14 @@ footer a:hover { color: var(--text); }
 	.name .stage { grid-column: 1 / 13; }
 	.name .copy { grid-row: 2; grid-column: 1 / 13; grid-template-columns: 7fr 5fr; column-gap: 3rem; align-items: end; }
 
-	.tourbine .stage { grid-column: 6 / 13; }
-	.tourbine .copy { grid-column: 1 / 6; }
+	.tourbine .frame { grid-template-rows: minmax(0, 1fr) auto; }
+	.tourbine .stage { grid-row: 1 / 3; grid-column: 6 / 13; }
+	.tourbine .copy { grid-row: 2; grid-column: 1 / 6; }
+	.tourbine .phone { grid-column: 1 / 5; width: min(78%, 19rem, 30vh); margin: 4vh 0 -4.5rem 1.5rem; }
 
-	.efegit .stage { grid-column: 2 / 6; }
-	.efegit .copy { grid-column: 7 / 13; align-content: center; }
+	.efegit .stage { grid-column: 1 / 6; }
+	.efegit .copy { grid-column: 6 / 10; align-content: center; }
+	.efegit .phone { grid-column: 10 / 13; align-self: end; width: min(100%, 20rem); height: min(60vh, 31rem); }
 
 	.hosting .copy { grid-column: 1 / 13; grid-template-columns: 1fr auto; column-gap: 3rem; }
 	.hosting h2 { grid-row: 1 / 3; }
@@ -241,8 +267,18 @@ footer a:hover { color: var(--text); }
 	.note dd a { font-size: 2.35rem; }
 }
 
+/* Tablets: too narrow for three columns, so the phone goes below the text. */
+@media (min-width: 760px) and (max-width: 1099px) {
+	.efegit .copy { grid-column: 7 / 13; align-content: start; padding-top: 12vh; }
+	.efegit .phone { grid-column: 8 / 12; height: 38vh; }
+}
+
+/* No height left for the phone above the text */
+@media (max-height: 640px) and (min-width: 760px) { .tourbine .phone { display: none; } }
+
 /* Phones on their side */
 @media (max-height: 500px) {
+	.phone { display: none; }
 	h1, h2 { font-size: 2rem; }
 	.frame { padding-top: 4rem; padding-bottom: 1.25rem; }
 	.logo img { width: min(16rem, 100%); }

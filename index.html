@@ -11,8 +11,10 @@
 	<meta property="og:title" content="efenow">
 	<meta property="og:image" content="https://efenow.xyz/resimler/efenow-logo.jpg">
 	<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="css/style.css">
-	<script type="module" src="js/main.js"></script>
+	<!-- Raise v everywhere below after changing CSS or JS. Browsers keep these files for hours. -->
+	<link rel="stylesheet" href="css/style.css?v=2">
+	<script type="importmap">{ "imports": { "./js/wire.js": "./js/wire.js?v=2", "./js/phone.js": "./js/phone.js?v=2", "./js/kit.js": "./js/kit.js?v=2", "./js/bend.js": "./js/bend.js?v=2", "./js/shapes.js": "./js/shapes.js?v=2" } }</script>
+	<script type="module" src="js/main.js?v=2"></script>
 </head>
 <body>
 	<a class="skip" href="#main">Skip to content</a>
@@ -63,6 +65,7 @@
 			<section class="scene tourbine" id="tourbine" data-shape="tourbine">
 				<div class="frame">
 					<div class="stage"></div>
+					<div class="phone" data-pose="0.10,0.42,0.09"><img src="resimler/tourbine-phone.webp" alt="A tourbine tour open on a phone: a school common area in 360 degrees" width="780" height="1688" draggable="false"></div>
 					<div class="copy">
 						<h2 class="logo"><img src="resimler/tourbine-logo.webp" alt="tourbine" width="1000" height="218"></h2>
 						<p>Free, open source software for 360° virtual tours. Link your photos into rooms people can walk through, all on your own server.</p>
@@ -74,6 +77,7 @@
 			<section class="scene efegit" data-shape="efeGit">
 				<div class="frame">
 					<div class="stage"></div>
+					<div class="phone" data-pose="0.10,-0.46,-0.08"><img src="resimler/efegit-phone.webp" alt="The efeGit home screen on a phone" width="780" height="1688" draggable="false"></div>
 					<div class="copy">
 						<h2 class="logo"><img src="resimler/efegit-logo.webp" alt="efeGit" width="1200" height="312"></h2>
 						<p>My own Git server, running a heavily modified Forgejo.</p>
