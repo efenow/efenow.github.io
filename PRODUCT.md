@@ -31,7 +31,7 @@ The mascot is a paperclip, and the whole site is one piece of wire that bends in
 - efenow Hosting: game and app hosting.
 - ntfy.sh-sender: Python app that automates ntfy.sh notifications from the web or terminal.
 - SilverFlag: open source group. The owner is a developer there.
-- Phone screenshots from the owner: `efegit-phone.webp`, `tourbine-phone.webp`. The private repository names, a post title and the school's name are blurred in the files themselves.
+- Phone screenshots from the owner: `efegit-phone.webp`, `tourbine-phone.webp`. The private repository names and a post title on efeGit are blurred in the file itself. Larkmoor Academy on tourbine is an example name.
 - No testimonials, user counts or client names exist. Do not invent any.
 - Logos from the owner, in `resimler/`: `efenow-logo.jpg`, `efenow-icon.png`, `efegit-logo.webp`, `tourbine-logo.webp`, `silverflag-logo.webp`, `efenow-hosting-logo.webp` (source is only 417 px wide).
 
