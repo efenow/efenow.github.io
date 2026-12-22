@@ -50,8 +50,6 @@ a, button { cursor: pointer; }
 
 /* Header */
 
-@media (max-width: 379px) { header .wordmark { visibility: hidden; width: 0; } }
-
 header {
 	position: fixed; z-index: 2; inset: 0 0 auto;
 	display: flex; align-items: center;
@@ -62,11 +60,15 @@ header {
 }
 header > * { pointer-events: auto; }
 header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.wordmark { margin-right: auto; font-weight: 700; font-stretch: 120%; }
+.wordmark img { border-radius: 8px; }
+.wordmark { gap: .75rem; margin-right: auto; font-weight: 700; font-stretch: 120%; }
 nav { display: flex; gap: clamp(.75rem, 3vw, 2rem); }
 nav a { color: var(--soft); transition: color .2s, font-stretch .4s var(--out); }
 nav a:hover { color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; }
 nav a:active { color: var(--paper); }
+
+@media (max-width: 479px) { .wordmark span { display: none; } }
+@media (max-width: 359px) { header { font-size: .9375rem; } nav { gap: .6rem; } .wordmark img { width: 34px; height: 34px; } }
 
 #pause {
 	flex: none; width: 44px; height: 44px; margin-left: .5rem; margin-right: -12px;
@@ -96,6 +98,9 @@ nav a:active { color: var(--paper); }
 h1, h2 { text-wrap: balance; font-weight: 750; letter-spacing: -.015em; line-height: 1; }
 h1 { font-size: clamp(2.5rem, 5.6vw, 5.75rem); font-stretch: 92%; }
 h2 { font-size: clamp(2.35rem, 5.4vw, 5.25rem); font-stretch: 112%; }
+/* Project logos stand in for the heading text and are never stretched. */
+.logo img { display: block; width: min(24rem, 100%); height: auto; }
+.hosting .logo img { width: min(22rem, 100%); }
 .copy p { max-width: 34ch; color: var(--soft); text-wrap: pretty; }
 .copy > p:first-of-type { font-size: clamp(1.125rem, 1.5vw, 1.375rem); }
 
@@ -143,6 +148,11 @@ h2 { font-size: clamp(2.35rem, 5.4vw, 5.25rem); font-stretch: 112%; }
 }
 .gl .note { background: none; }
 .note .stage { position: absolute; top: -4.75rem; left: 50%; width: 9rem; height: 16.5rem; min-height: 0; transform: translateX(-50%) rotate(-2deg); }
+/* A print of the efenow logo, lying on the note. */
+.photo {
+	position: absolute; right: .75rem; top: calc(var(--line) * .9); width: 4.75rem; height: auto;
+	border: 4px solid #fbf9f0; transform: rotate(5deg); box-shadow: 1px 4px 10px rgb(60 40 0 / .4);
+}
 .note h2 { font-size: 2.35rem; line-height: var(--line); }
 .note dl { display: grid; }
 .note dt { font-size: 1rem; }
@@ -188,9 +198,9 @@ footer a:hover { color: var(--text); }
 	.efegit .copy { grid-column: 7 / 13; align-content: center; }
 
 	.hosting .copy { grid-column: 1 / 13; grid-template-columns: 1fr auto; column-gap: 3rem; }
-	.hosting h2 { grid-row: 1 / 3; max-width: 8ch; }
+	.hosting h2 { grid-row: 1 / 3; }
 	.hosting .copy p { grid-column: 2; }
-	.hosting .stage { grid-row: 2; grid-column: 4 / 13; }
+	.hosting .stage { grid-row: 2; grid-column: 4 / 13; margin-top: 2rem; }
 
 	.ntfy .stage { grid-column: 8 / 13; margin-block: 6vh; }
 	.ntfy .copy { grid-column: 1 / 9; align-content: center; }
@@ -209,6 +219,7 @@ footer a:hover { color: var(--text); }
 	.last .frame { grid-template: 1fr / 1fr; padding-top: 11rem; }
 	.note { --line: 3.25rem; width: 42rem; }
 	.note .stage { top: -6.25rem; width: 12rem; height: 20rem; }
+	.photo { right: 2.5rem; top: calc(var(--line) * .8); width: 11.5rem; border-width: 7px; }
 	.note h2 { font-size: 3rem; }
 	.note dt { font-size: 1.125rem; }
 	.note dd a { font-size: 2.35rem; }
@@ -221,11 +232,13 @@ footer a:hover { color: var(--text); }
 		.scene:not(.hero, .last) h2 {
 			animation: stretch linear both; animation-timeline: --scene; animation-range: entry 35% entry 100%;
 		}
+		.logo img { animation: wipe linear both; animation-timeline: --scene; animation-range: entry 45% entry 100%; }
 		.scene:not(.last) .copy, .profiles .stage a {
 			animation: leave linear both; animation-timeline: --scene; animation-range: exit 0% exit 35%;
 		}
 	}
 	@keyframes stretch { from { font-stretch: 50%; } }
+	@keyframes wipe { from { clip-path: inset(0 100% 0 0); } }
 	@keyframes leave { to { opacity: 0; } }
 }
 @media (prefers-reduced-motion: reduce) {

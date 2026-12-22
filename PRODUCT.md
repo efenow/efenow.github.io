@@ -31,7 +31,7 @@ The mascot is a paperclip, and the whole site is one piece of wire that bends in
 - ntfy.sh-sender: Python web and terminal sender for ntfy.sh.
 - Silverflag: open source group. The owner is a developer there.
 - No testimonials, user counts or client names exist. Do not invent any.
-- Logos for efeGit and efenow Hosting: promised by the owner, not delivered yet.
+- Logos from the owner, in `resimler/`: `efenow-logo.jpg`, `efenow-icon.png`, `efegit-logo.webp`, `efenow-hosting-logo.webp` (source is only 417 px wide).
 
 ## Accessibility & Inclusion
 WCAG AA contrast, full keyboard use, a reduced motion path and a pause control.
