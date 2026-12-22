@@ -25,10 +25,11 @@ The mascot is a paperclip, and the whole site is one piece of wire that bends in
 - The 3D mascot stays close to Clippy: big eyes, eyebrows, same pose. The owner chose this knowing that Microsoft owns the character.
 
 ## Evidence on Hand
+- Bio, from the owner's GitHub profile: Turkish developer who likes tinkering with all sorts of technology. Open source, homelabs, smart homes, especially Home Assistant.
 - tourbine: free, open source, self-hosted 360° virtual tour software (tourbine.efenow.xyz).
-- efeGit: the owner's own Forgejo Git server.
+- efeGit: the owner's own Git server, running a heavily modified Forgejo.
 - efenow Hosting: game and app hosting.
-- ntfy.sh-sender: Python web and terminal sender for ntfy.sh.
+- ntfy.sh-sender: Python app that automates ntfy.sh notifications from the web or terminal.
 - Silverflag: open source group. The owner is a developer there.
 - No testimonials, user counts or client names exist. Do not invent any.
 - Logos from the owner, in `resimler/`: `efenow-logo.jpg`, `efenow-icon.png`, `efegit-logo.webp`, `tourbine-logo.webp`, `efenow-hosting-logo.webp` (source is only 417 px wide).
