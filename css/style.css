@@ -237,7 +237,7 @@ footer a:hover { color: var(--text); }
 
 	.efegit .stage { grid-column: 1 / 6; }
 	.efegit .copy { grid-column: 6 / 10; align-content: center; }
-	.efegit .phone { grid-column: 10 / 13; align-self: end; width: min(100%, 20rem); height: min(60vh, 31rem); }
+	.efegit .phone { grid-column: 10 / 13; align-self: center; width: min(100%, 20rem); height: min(60vh, 31rem); }
 
 	.hosting .copy { grid-column: 1 / 13; grid-template-columns: 1fr auto; column-gap: 3rem; }
 	.hosting h2 { grid-row: 1 / 3; }
@@ -270,7 +270,7 @@ footer a:hover { color: var(--text); }
 /* Tablets: too narrow for three columns, so the phone goes below the text. */
 @media (min-width: 760px) and (max-width: 1099px) {
 	.efegit .copy { grid-column: 7 / 13; align-content: start; padding-top: 12vh; }
-	.efegit .phone { grid-column: 8 / 12; height: 38vh; }
+	.efegit .phone { grid-column: 8 / 12; align-self: end; height: 38vh; }
 }
 
 /* No height left for the phone above the text */
