@@ -147,7 +147,7 @@ void main() {
   vec2 p = (gl_FragCoord.xy - uPool) / uRes.y / uReach;
   p.y *= p.y < 0. ? 1.5 : 1.;
   float pool = exp(-dot(p, p) * 2.6);
-  vec3 c = mix(vec3(.030, .027, .040), vec3(.168, .155, .232), pool);
+  vec3 c = mix(vec3(.031, .030, .036), vec3(.172, .170, .196), pool);
   float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
   o = vec4(c + (grain - .5) / 170., 1.);
 }`;

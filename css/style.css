@@ -124,11 +124,11 @@ h2 { font-size: clamp(2.35rem, 5.4vw, 5.25rem); font-stretch: 112%; }
 .profiles .stage {
 	align-self: center; justify-self: center;
 	width: min(100%, 62rem, 110vh); aspect-ratio: 268 / 96; min-height: 0;
-	display: grid; grid-template-columns: 1fr 1fr; padding: 0 5%;
+	display: grid; grid-template-columns: 1fr 1fr; padding: 0 5%; container-type: inline-size;
 }
 .profiles .stage a {
 	place-self: center; display: grid; place-items: center; width: 78%; height: 62%;
-	font-size: clamp(1.125rem, 3.4vw, 2.75rem); font-weight: 700; text-decoration-thickness: 3px;
+	font-size: clamp(1.0625rem, 4.6cqw, 2.75rem); font-weight: 700; text-decoration-thickness: 3px;
 	transition: font-stretch .5s var(--out);
 }
 .profiles .stage a:first-child { justify-self: start; }
@@ -175,7 +175,7 @@ footer a:hover { color: var(--text); }
 
 /* Wide screens: every scene gets its own composition. */
 
-@media (min-width: 760px) {
+@media (min-width: 760px), (min-width: 560px) and (max-height: 500px) {
 	.scene { min-height: 175vh; min-height: 175svh; }
 	.frame { grid-template: minmax(0, 1fr) / repeat(12, minmax(0, 1fr)); gap: 1.5rem; padding-block: 5.5rem clamp(2.5rem, 7vh, 5rem); }
 	.frame > * { grid-row: 1; }
@@ -187,12 +187,10 @@ footer a:hover { color: var(--text); }
 	.name .frame { grid-template-rows: minmax(0, 1fr) auto; }
 	.hosting .frame { grid-template-rows: auto minmax(0, 1fr); }
 	.name .stage { grid-column: 1 / 13; }
-	.name .copy { grid-row: 2; grid-column: 1 / 13; grid-template-columns: 1fr auto; column-gap: 3rem; }
-	.name h2 { max-width: 12ch; }
-	.name .copy p { align-self: end; max-width: 38ch; }
+	.name .copy { grid-row: 2; grid-column: 1 / 13; }
 
 	.tourbine .stage { grid-column: 6 / 13; }
-	.tourbine .copy { grid-column: 1 / 7; }
+	.tourbine .copy { grid-column: 1 / 6; }
 
 	.efegit .stage { grid-column: 2 / 6; }
 	.efegit .copy { grid-column: 7 / 13; align-content: center; }
@@ -223,6 +221,15 @@ footer a:hover { color: var(--text); }
 	.note h2 { font-size: 3rem; }
 	.note dt { font-size: 1.125rem; }
 	.note dd a { font-size: 2.35rem; }
+}
+
+/* Phones on their side */
+@media (max-height: 500px) {
+	h1, h2 { font-size: 2rem; }
+	.frame { padding-top: 4rem; padding-bottom: 1.25rem; }
+	.logo img { width: min(16rem, 100%); }
+	.hosting .stage { margin-top: 0; }
+	.letter .stage { margin-block: 20vh 0; }
 }
 
 /* Type stretches like the wire does while a scene arrives, and steps back when it leaves. */
