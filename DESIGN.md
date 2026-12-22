@@ -36,7 +36,7 @@ One continuous wire is the only actor on the page. It arrives straight, bends in
 - **Lavender steel:** the metal colour of the old mascot image.
 - **Yellow (accent):** the notepad under the old mascot. It appears once, on the contact note, plus focus rings, pressed links and text selection.
 - **Anybody:** its letters are built on the same superellipse as a paperclip loop, and its width axis lets headings stretch while the wire bends.
-- **Logos:** efeGit and efenow Hosting use their logos as headings. The efenow logo sits in the header and as a print on the contact note. Never recolour or stretch them.
+- **Logos:** tourbine, efeGit and efenow Hosting use their logos as headings. The efenow logo sits in the header and as a print on the contact note. Never recolour or stretch them, except tourbine, which turns white on dark ground as on its own site.
 - **No cards:** each project is its own wire object and its own composition.
 
 ## Wire (js/)
