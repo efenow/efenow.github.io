@@ -17,7 +17,7 @@ export function step(s, target, dt, held = false) {
       s[a] += s.v[a] * h;
     }
     // The screen never turns away completely.
-    for (const a of ['rx', 'ry']) if (Math.abs(s[a]) > 1.15) { s[a] = clamp(s[a], -1.15, 1.15); s.v[a] *= -0.4; }
+    for (const a of ['rx', 'ry']) if (Math.abs(s[a]) > 0.9) { s[a] = clamp(s[a], -0.9, 0.9); s.v[a] *= -0.4; }
   }
   return s;
 }
@@ -96,7 +96,7 @@ export function createPhones(gl, boxes, wake) {
       const b = el.getBoundingClientRect();
       const px = (ev.clientX - b.left) / b.width * 2 - 1, py = 1 - (ev.clientY - b.top) / b.height * 2;
       // A press pushes back the side it lands on.
-      phone.s.v.ry += px * 5; phone.s.v.rx -= py * 4; phone.s.v.rz -= px * 1.2;
+      phone.s.v.ry += px * 1.2; phone.s.v.rx -= py; phone.s.v.rz -= px * 0.3;
       phone.hold = { x: ev.clientX, y: ev.clientY, w: b.width, dx: 0, dy: 0, py };
       wake();
     };
@@ -126,11 +126,12 @@ export function createPhones(gl, boxes, wake) {
       for (const { s, rest, hold } of phones) {
         if (!alive) { Object.assign(s, rest); s.v = still().v; continue; }
         const rush = clamp(pull.scroll / 1500, -1, 1), h = hold ?? { dx: 0, dy: 0, py: 0 };
+        // The pointer only nudges the phone. It never turns it to another side.
         step(s, {
-          x: h.dx * 0.28, y: -h.dy * 0.28 + rush * 0.16,
-          rx: rest.rx + pull.y * 0.12 + rush * 0.55 + h.dy * 1.1,
-          ry: rest.ry + pull.x * 0.22 + h.dx * 1.5,
-          rz: rest.rz - rush * 0.10 - h.dx * h.py * 0.5,
+          x: h.dx * 0.05, y: -h.dy * 0.05 + rush * 0.16,
+          rx: rest.rx + pull.y * 0.12 + rush * 0.55 + h.dy * 0.14,
+          ry: rest.ry + pull.x * 0.14 + h.dx * 0.2,
+          rz: rest.rz - rush * 0.10 - h.dx * h.py * 0.06,
         }, dt, !!hold);
       }
     },
@@ -144,7 +145,7 @@ export function createPhones(gl, boxes, wake) {
       for (const [{ s, tex }, b] of seen) {
         const w = b.width, middle = b.height / 2 / w; // it swings around the middle of its visible part
         gl.uniformMatrix4fv(u.uModel, false, model(s.rx, s.ry, s.rz, w, b.left + w / 2 - W / 2 + s.x * w, H / 2 - b.top - b.height / 2 + s.y * w, 0));
-        gl.uniform2f(u.uFade, (H - b.bottom) * dpr, (H - b.bottom + b.height * 0.36) * dpr);
+        gl.uniform2f(u.uFade, (H - b.bottom) * dpr, (H - b.bottom + b.height * 0.24) * dpr);
         gl.bindTexture(gl.TEXTURE_2D, tex);
         const drop = middle - TALL / 2;
         const part = (x, y, hx, hy, hz, round, bevel, glass) => {

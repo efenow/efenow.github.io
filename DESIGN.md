@@ -42,7 +42,7 @@ One continuous wire is the only actor on the page. It arrives straight, bends in
 ## Wire (js/)
 - `shapes.js` holds one stroke per scene as an SVG path or a function. `eyes`, `r` and `eye` are in path units.
 - `bend.js` blends directions, not points, so the wire bends and never melts.
-- `phone.js` hangs an iPhone in every `.phone` box, on loose springs. It swings with scroll, leans to the pointer and can be dragged and flicked. The box fades and blurs its lower part, so text can sit over it. The screen is the `<img>` inside the box.
+- `phone.js` hangs an iPhone in every `.phone` box, on loose springs. It swings with scroll, leans to the pointer and gives a few degrees when dragged. The box fades and blurs its lower part, so text can sit over it. The screen is the `<img>` inside the box.
 - `wire.js` is plain WebGL2. The wire fills the `.stage` box of the current scene, so CSS alone decides the layout.
 - New project: add a shape, then copy a `.scene` section with a matching `data-shape`.
 

@@ -20,6 +20,6 @@ test('it stays facing the reader at 2 frames per second and under hard hits', ()
   for (let i = 0; i < 40; i++) {
     s.v.ry += 500; s.v.rx -= 500;
     step(s, rest, 0.5);
-    assert.ok(Math.abs(s.ry) <= 1.15 && Math.abs(s.rx) <= 1.15);
+    assert.ok(Math.abs(s.ry) <= 0.9 && Math.abs(s.rx) <= 0.9);
   }
 });
